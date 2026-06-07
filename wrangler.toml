@@ -1,0 +1,12 @@
+# wrangler is used only as a CLI helper for D1 migrations.
+# The actual app runs on Vercel, NOT on Cloudflare Workers.
+# Fill in the database_id printed by `wrangler d1 create shelter-agent`.
+
+name = "shelter-agent-d1-cli"
+main = ".wrangler/noop.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shelter-agent"
+database_id = "REPLACE_WITH_OUTPUT_OF_wrangler_d1_create"

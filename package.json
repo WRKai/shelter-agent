@@ -1,0 +1,45 @@
+{
+  "name": "shelter-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:apply:local": "wrangler d1 execute shelter-agent --local --file=./drizzle/0000_init.sql",
+    "db:apply:remote": "wrangler d1 execute shelter-agent --remote --file=./drizzle/0000_init.sql"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^1.0.0",
+    "@ai-sdk/react": "^2.0.0",
+    "@assistant-ui/react": "^0.10.0",
+    "@assistant-ui/react-ai-sdk": "^0.10.0",
+    "@assistant-ui/react-markdown": "^0.10.0",
+    "@aws-sdk/client-s3": "^3.700.0",
+    "@aws-sdk/s3-request-presigner": "^3.700.0",
+    "@upstash/qstash": "^2.8.0",
+    "@upstash/vector": "^1.2.0",
+    "ai": "^5.0.0",
+    "drizzle-orm": "^0.38.0",
+    "iron-session": "^8.0.0",
+    "js-tiktoken": "^1.0.20",
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "ulid": "^2.3.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "drizzle-kit": "^0.30.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^3.95.0"
+  }
+}
